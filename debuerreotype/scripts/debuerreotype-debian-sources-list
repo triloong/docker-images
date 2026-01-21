@@ -51,7 +51,9 @@ if [ "$deb822" = 'auto' ]; then
 fi
 
 if [ -n "$deb822" ]; then
-	if [ -n "$ports" ]; then
+	if [ -z "$ports" ] && [ "$arch" = "loong64" ] && [[ "$suite" == "trixie"* ]]; then
+		keyring='debian-loong64-non-official-archive-keyring.gpg'
+	elif [ -n "$ports" ]; then
 		keyring='debian-ports-archive-keyring.gpg'
 	else
 		keyring='debian-archive-keyring.gpg'

@@ -37,7 +37,10 @@ fi
 
 epoch="$(date --date "$timestamp" '+%s')"
 
-if [ -z "$ports" ]; then
+if [ "$arch" = "loong64" ] && [ -z "$ports" ] && [[ "$suite" == "trixie"* ]]; then
+	standardMirrors=( 'http://loong13.debian.net/debian-loong64' )
+	snapshotStandardMirrors=( 'http://loong13.debian.net/debian-loong64' )
+elif [ -z "$ports" ]; then
 	standardMirrors=( 'http://deb.debian.org/debian' )
 	snapshotStandardMirrors=( "$("$thisDir/.snapshot-url.sh" "@$epoch")" )
 else
@@ -47,6 +50,11 @@ fi
 
 securityMirrors=( 'http://deb.debian.org/debian-security' )
 snapshotSecurityMirrors=( "$("$thisDir/.snapshot-url.sh" "@$epoch" 'debian-security')" )
+
+if [ "$arch" = "loong64" ] && [ -z "$ports" ] && [[ "$suite" == "trixie"* ]]; then
+	securityMirrors=( 'http://loong13.debian.net/debian-loong64-security' )
+	snapshotSecurityMirrors=( 'http://loong13.debian.net/debian-loong64-security' )
+fi
 
 if [ -n "$eol" ]; then
 	archiveSnapshotMirror="$("$thisDir/.snapshot-url.sh" "@$epoch" 'debian-archive')"

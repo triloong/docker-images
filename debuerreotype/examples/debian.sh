@@ -108,6 +108,11 @@ if [ -n "$ports" ]; then
 		--include=debian-ports-archive-keyring
 	)
 fi
+if [ -z "$ports" ] && [ "$dpkgArch" = "loong64" ] && [ "$suite" = "trixie" ]; then
+	initArgs+=(
+		--include=debian-loong64-non-official-archive-keyring
+	)
+fi
 
 # TODO decouple this from GnuPG 🙈 (does "sop" have everything we need?)
 export GNUPGHOME="$tmpDir/gnupg"
@@ -131,6 +136,11 @@ else
 		gpg --batch --no-default-keyring --keyring "$keyring" --import \
 			/usr/share/keyrings/debian-ports-archive-keyring.gpg \
 			/usr/share/keyrings/debian-ports-archive-keyring-removed.gpg
+	fi
+	if [ -z "$ports" ] && [ "$dpkgArch" = "loong64" ] && [ "$suite" = "trixie" ]; then
+		gpg --batch --no-default-keyring --keyring "$keyring" --import \
+			/usr/share/keyrings/debian-loong64-non-official-archive-keyring.gpg \
+			/usr/share/keyrings/debian-loong64-non-official-archive-keyring-removed.gpg
 	fi
 	initArgs+=( --keyring "$keyring" )
 fi
